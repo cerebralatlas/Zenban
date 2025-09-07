@@ -1,0 +1,41 @@
+# 开发环境的 Docker Compose 配置
+
+services:
+  # 开发环境只需要数据库和Redis
+  postgres:
+    image: postgres:16-alpine
+    container_name: zenban-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-kanban_dev}
+      POSTGRES_USER: ${POSTGRES_USER:-kanban_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kanban_password}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    networks:
+      - zenban-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: zenban-redis-dev
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_dev_data:/data
+    networks:
+      - zenban-network
+
+networks:
+  zenban-network:
+    driver: bridge
+
+volumes:
+  postgres_dev_data:
+    driver: local
+  redis_dev_data:
+    driver: local

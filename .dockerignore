@@ -1,0 +1,70 @@
+# Docker ignore file
+
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build outputs
+dist
+build
+.next
+out
+
+# Development files
+.git
+.gitignore
+*.md
+!README.md
+
+# Environment files (will be set via docker-compose)
+.env
+.env.*
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Coverage
+coverage
+*.lcov
+.nyc_output
+
+# Cache
+.cache
+.parcel-cache
+.eslintcache
+
+# Temporary files
+tmp
+temp
+.tmp
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+
+# Development database
+*.db
+*.sqlite
+
+# Scripts (copied separately if needed)
+scripts/
+!scripts/deploy.sh
+
+# Documentation (not needed in container)
+*.md
+!README.md
+DOCKER_DEPLOYMENT.md
+MONOREPO_*.md
